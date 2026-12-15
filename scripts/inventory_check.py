@@ -458,9 +458,15 @@ def check_mra(name, data, inst, roms):
             say("ERROR", f"{name}: <rom index={idx}> needs md5 (32 hex digits of the assembled output, not 'none'), got {rom.get('md5')!r}")
         else:
             md5s.append(md5)
-        if not rom.get("zip"):
-            say("ERROR", f"{name}: <rom index={idx}> has no zip attribute (MAME set and parents, '|'-separated)")
+        z = rom.get("zip") or ""
+        if not z:
+            say("ERROR", f"{name}: <rom index={idx}> has no zip attribute (the merged parent set, e.g. zip=\"parent.zip\")")
+        elif "|" in z:
+            say("ERROR", f"{name}: <rom index={idx}> zip={z!r} lists several sets; use merged sets and name only the parent set's zip")
         for p in parts:
+            pz = p.get("zip") or ""
+            if "|" in pz:
+                say("ERROR", f"{name}: <part zip={pz!r}> lists several sets; name one set (merged parent, or a BIOS/device set)")
             if p.get("name") and not re.fullmatch(r"[0-9a-fA-F]{8}", p.get("crc") or ""):
                 say("ERROR", f"{name}: <part name={p.get('name')!r}> needs crc (8 hex digits, MAME CRC32)")
     if roms:
