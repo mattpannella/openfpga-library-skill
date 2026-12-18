@@ -4,7 +4,7 @@ A [Claude Code](https://claude.com/claude-code) skill for releasing Analogue Poc
 
 ## Install
 ```bash
-git clone https://github.com/openfpga-library/openfpga-library-skill ~/.claude/skills/openfpga-library-publishing
+git clone https://github.com/mattpannella/openfpga-library-skill ~/.claude/skills/openfpga-library-publishing
 ```
 Claude Code loads it automatically when you package or submit a core, or run `/openfpga-library-publishing`. Claude.ai: zip the folder and upload it under Settings > Skills.
 
